@@ -1,0 +1,22 @@
+{
+  "friends": [
+    {
+      "id_name": "cf-links",
+      "desc": "志同道合的技术伙伴与朋友们",
+      "link_list": [
+        {
+          "name": "Lunemere",
+          "intro": "山林从不向四季起誓，荣枯随缘",
+          "link": "https://lunemere.github.io/",
+          "avatar": "/img/Lunemere.jpg"
+        },
+        {
+          "name": "MikeDsr",
+          "intro": "一名英俊潇洒、风流倜傥、才高八斗的北航学子",
+          "link": "https://mikedsr.top",
+          "avatar": "/img/MikeDsr.jpg"
+        }
+      ]
+    }
+  ]
+}

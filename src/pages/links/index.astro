@@ -1,0 +1,41 @@
+---
+import links from '@/public/links.json'
+
+import PageLayout from '@/layouts/CommonPage.astro'
+import FriendList from '@/components/links/FriendList.astro'
+import config from 'virtual:config'
+
+const headings = [
+  { depth: 2, slug: 'friends', text: '友情链接' },
+  { depth: 2, slug: 'apply-links', text: '交换友链' }
+]
+
+const { friends } = links
+const linksConf = config.integ.links
+---
+
+<PageLayout title='友链' {headings}>
+  <p>志同道合的技术伙伴与朋友们，随机排序。</p>
+
+  <h2 id='friends'>友情链接</h2>
+  <FriendList list={friends[0]} />
+
+  <h2 id='apply-links'>交换友链</h2>
+  <p>欢迎在此交换友链！如果你也拥有个人博客，欢迎发送邮件至 <a href='mailto:xingyuliu123@qq.com'>xingyuliu123@qq.com</a> 联系交换。</p>
+  <p>本站信息（点击可复制）：</p>
+  <blockquote class='not-prose grid grid-cols-[auto_1fr] gap-x-2 break-words border-s-4 ps-4'>
+    {
+      linksConf.applyTip.map(({ name, val }) => {
+        const script = `navigator.clipboard.writeText('${val}');document.dispatchEvent(new CustomEvent('toast',{detail:{message:'已复制 "${val}"'}}))`
+        return (
+          <>
+            <span class='text-end'>{name}:</span>
+            <samp class='cursor-pointer' onclick={script}>
+              {val}
+            </samp>
+          </>
+        )
+      })
+    }
+  </blockquote>
+</PageLayout>

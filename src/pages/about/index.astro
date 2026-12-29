@@ -1,0 +1,78 @@
+---
+import { Timeline } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+import ToolSection from '@/components/about/ToolSection.astro'
+
+const headings = [
+  { depth: 2, slug: 'about-me', text: '关于我' },
+  { depth: 2, slug: 'tools', text: '常用工具' },
+  { depth: 2, slug: 'contact', text: '联系方式' },
+  { depth: 2, slug: 'about-blog', text: '关于本站' }
+]
+---
+
+<PageLayout title='关于' {headings}>
+  <h2 id='about-me'>关于我</h2>
+  <p>欢迎来到我的个人博客！</p>
+  <p>
+    北航计算机在读，关注具身智能（Embodied AI）、机器人仿真与深度学习。这里主要记录个人在技术探索、工程实践以及课程学习中的沉淀与思考。
+  </p>
+  <p>Motto: Stay hungry, stay foolish.</p>
+
+  <h2 id='tools'>常用工具</h2>
+  <ToolSection
+    class='mb-5'
+    title='开发与环境'
+    tools={[
+      {
+        name: 'VS Code',
+        description: '主力代码编辑器',
+        href: 'https://code.visualstudio.com/',
+        icon: import('@/assets/tools/vscode.svg?raw')
+      },
+      {
+        name: 'Chrome',
+        description: '日常浏览器',
+        href: 'https://www.google.com/chrome/',
+        icon: import('@/assets/tools/chrome.svg?raw')
+      },
+      {
+        name: 'Windows 11',
+        description: '日常主力系统',
+        href: 'https://www.microsoft.com/windows/windows-11',
+        icon: import('@/assets/tools/windows11.svg?raw')
+      },
+      {
+        name: 'Ubuntu 24.04 LTS',
+        description: 'WSL2 / 实验环境',
+        href: 'https://ubuntu.com/',
+        icon: import('@/assets/tools/ubuntu.svg?raw')
+      }
+    ]}
+  />
+
+  <h2 id='contact'>联系方式</h2>
+  <ul>
+    <li>
+      GitHub：<a href='https://github.com/xingyuliu456' target='_blank'>xingyuliu456</a>
+    </li>
+    <li>
+      Email：<a href='mailto:xingyuliu123@qq.com'>xingyuliu123@qq.com</a>
+    </li>
+  </ul>
+
+  <h2 id='about-blog'>关于本站</h2>
+  <Timeline
+    events={[
+      {
+        date: '2026-11-06',
+        content: '个人博客上线，最初基于 Hexo + Butterfly 搭建'
+      },
+      {
+        date: '2026-12-29',
+        content:
+          '迁移至 <a href="https://astro.build/" target="_blank">Astro</a> + <a href="https://github.com/cworld1/astro-theme-pure" target="_blank">Astro Theme Pure</a>，托管于 GitHub Pages'
+      }
+    ]}
+  />
+</PageLayout>
