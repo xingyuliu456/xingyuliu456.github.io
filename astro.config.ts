@@ -1,4 +1,5 @@
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import mermaid from 'astro-mermaid'
 import AstroPureIntegration from 'astro-pure'
 import { defineConfig, fontProviders, svgoOptimizer } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
@@ -72,6 +73,10 @@ export default defineConfig({
 
   // [Markdown]
   markdown: {
+    syntaxHighlight: {
+      type: 'shiki',
+      excludeLangs: ['mermaid']
+    },
     remarkPlugins: [remarkMath],
     rehypePlugins: [
       [rehypeKatex, {}],
@@ -118,6 +123,11 @@ export default defineConfig({
 
   // [Integrations]
   integrations: [
+    mermaid({
+      theme: 'default',
+      autoTheme: true,
+      enableLog: false
+    }),
     // astro-pure will automatically add sitemap, mdx & unocss
     // sitemap(),
     // mdx(),

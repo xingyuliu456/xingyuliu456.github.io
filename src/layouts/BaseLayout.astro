@@ -87,5 +87,17 @@ const {
         }
       }
     </style>
+    <script is:inline>
+      function syncMermaidTheme() {
+        const isDark = document.documentElement.classList.contains('dark')
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
+      }
+      syncMermaidTheme()
+      new MutationObserver(syncMermaidTheme).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class']
+      })
+      document.addEventListener('astro:page-load', syncMermaidTheme)
+    </script>
   </body>
 </html>
