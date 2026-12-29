@@ -37,6 +37,7 @@ Features:
 import os
 import sys
 import re
+import time
 import json
 import yaml
 import shutil
@@ -606,11 +607,17 @@ def sync(dry_run: bool = False, no_push: bool = False, force: bool = False):
         if 'permalink' not in fm:
             fm['permalink'] = slug
 
-        # Description: fallback
-        if 'description' not in fm:
+        # Cover: remove empty/null cover so theme default applies cleanly
+        if 'cover' in fm and (fm['cover'] is None or (isinstance(fm['cover'], str) and not fm['cover'].strip())):
+            fm.pop('cover', None)
+
+        # Description: fallback when missing or empty
+        if not fm.get('description'):
             desc = generate_description(body)
             if desc:
                 fm['description'] = desc
+            else:
+                fm.pop('description', None)
 
         # Syntax conversion
         if config.get("convert_callouts", True):
@@ -709,52 +716,96 @@ def sync(dry_run: bool = False, no_push: bool = False, force: bool = False):
         print("[DRY-RUN] Finished simulation. No files written and no Git push performed.")
         return
 
-    if config.get("auto_git_commit", True):
+    auto_commit = config.get("auto_git_commit", True)
+    auto_push = config.get("auto_git_push", True) and not no_push
+
+    if auto_commit or auto_push:
         try:
-            status_res = subprocess.run(
-                ["git", "status", "--porcelain", "source/_posts"],
-                cwd=str(root_dir),
-                capture_output=True,
-                text=True,
-                encoding='utf-8',
-                errors='replace',
-                check=True
-            )
-            changes = status_res.stdout.strip()
-            if not changes:
-                print("[GIT] No changes in source/_posts. Nothing to commit.")
-                return
+            committed = False
+            if auto_commit:
+                status_res = subprocess.run(
+                    ["git", "status", "--porcelain", "source/_posts"],
+                    cwd=str(root_dir),
+                    capture_output=True,
+                    text=True,
+                    encoding='utf-8',
+                    errors='replace',
+                    check=True
+                )
+                changes = status_res.stdout.strip()
+                if changes:
+                    print("[GIT] Changes detected in source/_posts. Committing...")
+                    subprocess.run(["git", "add", "source/_posts"], cwd=str(root_dir), check=True)
 
-            print("[GIT] Changes detected in source/_posts. Committing...")
-            subprocess.run(["git", "add", "source/_posts"], cwd=str(root_dir), check=True)
-            
-            commit_time = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-            commit_msg = f"content: sync notes from Obsidian [{commit_time}]"
-            subprocess.run(["git", "commit", "-m", commit_msg], cwd=str(root_dir), check=True)
-            print(f"[GIT] Committed: '{commit_msg}'")
+                    commit_time = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                    commit_msg = f"content: sync notes from Obsidian [{commit_time}]"
+                    subprocess.run(["git", "commit", "-m", commit_msg], cwd=str(root_dir), check=True)
+                    print(f"[GIT] Committed: '{commit_msg}'")
+                    committed = True
+                else:
+                    print("[GIT] No changes in source/_posts. Nothing to commit.")
 
-            if config.get("auto_git_push", True) and not no_push:
-                print("[GIT] Pushing to origin/main...")
-                push_res = subprocess.run(
-                    ["git", "push", "origin", "main"],
+            if auto_push:
+                ahead_res = subprocess.run(
+                    ["git", "rev-list", "--count", "origin/main..HEAD"],
                     cwd=str(root_dir),
                     capture_output=True,
                     text=True,
                     encoding='utf-8',
                     errors='replace'
                 )
-                if push_res.returncode == 0:
+                ahead_count = 0
+                if ahead_res.returncode == 0:
+                    try:
+                        ahead_count = int(ahead_res.stdout.strip() or "0")
+                    except ValueError:
+                        ahead_count = 0
+                else:
+                    ahead_count = 1 if committed else 0
+
+                if ahead_count == 0:
+                    print("[GIT] Local branch is up to date with origin/main. Nothing to push.")
+                    return
+
+                if not committed:
+                    print(f"[GIT] Detected {ahead_count} unpushed local commit(s). Pushing to origin/main...")
+
+                max_attempts = 3
+                last_err = ""
+                pushed = False
+                for attempt in range(1, max_attempts + 1):
+                    print(f"[GIT] Pushing to origin/main (attempt {attempt}/{max_attempts})...")
+                    push_res = subprocess.run(
+                        ["git", "push", "origin", "main"],
+                        cwd=str(root_dir),
+                        capture_output=True,
+                        text=True,
+                        encoding='utf-8',
+                        errors='replace'
+                    )
+                    if push_res.returncode == 0:
+                        pushed = True
+                        break
+                    last_err = (push_res.stderr or push_res.stdout or "").strip()
+                    print(f"[WARN] git push attempt {attempt} failed: {last_err}")
+                    if attempt < max_attempts:
+                        time.sleep(2 * attempt)
+
+                if pushed:
                     print("==================================================")
                     print(" [SUCCESS] Successfully pushed to GitHub main branch!")
                     print(" GitHub Actions will automatically deploy to GitHub Pages.")
                     print(" Website: https://xingyuliu456.github.io")
                     print("==================================================")
                 else:
-                    print(f"[ERROR] git push failed: {push_res.stderr}")
+                    print(f"[ERROR] git push failed after {max_attempts} attempts: {last_err}")
+                    sys.exit(1)
             else:
-                print("[GIT] Auto push is disabled or --no-push was passed. Skipped push.")
+                if committed:
+                    print("[GIT] Auto push is disabled or --no-push was passed. Skipped push.")
         except Exception as e:
             print(f"[ERROR] Git operation error: {e}")
+            sys.exit(1)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Sync Obsidian notes to Hexo & Butterfly blog")
