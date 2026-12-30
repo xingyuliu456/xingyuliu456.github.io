@@ -9,6 +9,10 @@ language: 中文
 draft: false
 comment: false
 updatedDate: '2026-12-29 16:20:07'
+heroImage:
+  src: './assets/cover-physics-review.webp'
+  alt: '水晶三棱镜折射光谱与量子波纹物理封面'
+  color: '#4E79A7'
 ---
 
 ## 第五章 气体动理论

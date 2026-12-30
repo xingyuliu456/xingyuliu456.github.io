@@ -10,6 +10,10 @@ language: 中文
 draft: false
 comment: false
 updatedDate: '2026-11-30 10:12:24'
+heroImage:
+  src: './assets/cover-parameter-estimation.webp'
+  alt: '最大似然估计曲面与置信区间环抽象封面'
+  color: '#3B9C9C'
 ---
 
 # 概率论笔记：参数估计核心框架与避坑指南

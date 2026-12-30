@@ -9,6 +9,10 @@ language: 中文
 draft: false
 comment: false
 updatedDate: '2026-11-18 20:51:51'
+heroImage:
+  src: './assets/cover-git-operation.webp'
+  alt: 'Git 分支与合并工作流磨砂玻璃拓扑封面'
+  color: '#E07A5F'
 ---
 
 ### Git 核心心智模型与常用命令速查

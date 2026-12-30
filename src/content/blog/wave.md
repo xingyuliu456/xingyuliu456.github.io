@@ -11,6 +11,10 @@ language: 中文
 draft: false
 comment: false
 updatedDate: '2026-11-18 20:51:36'
+heroImage:
+  src: './assets/cover-wave.webp'
+  alt: '双波源透明水波干涉与驻波条纹物理封面'
+  color: '#3E8FB0'
 ---
 
 > 这一章公式不少，但主线只有一条：**振动 → 传播（波函数）→ 能量 → 叠加（干涉/驻波）→ 相对运动（多普勒）**。

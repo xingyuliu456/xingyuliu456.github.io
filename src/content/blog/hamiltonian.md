@@ -9,6 +9,10 @@ tags:
 language: 中文
 draft: false
 comment: false
+heroImage:
+  src: './assets/cover-hamiltonian.webp'
+  alt: '哈密顿图顶点网络与发光闭合回路几何封面'
+  color: '#5C7AEA'
 ---
 
 本文整理简单无向图 $G = (V, E)$（顶点数 $n = \vert V \vert$）中判定**哈密顿链**（遍历全部 $n$ 个顶点的基本通路）与**哈密顿圈**（遍历全部 $n$ 个顶点的简单圈，存在即称为哈密顿图）的三个经典度数充分条件。

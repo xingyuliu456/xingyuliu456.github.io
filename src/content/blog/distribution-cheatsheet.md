@@ -10,6 +10,10 @@ language: 中文
 draft: false
 comment: false
 updatedDate: '2026-11-29 22:45:35'
+heroImage:
+  src: './assets/cover-distribution-cheatsheet.webp'
+  alt: '多条常见概率分布玻璃曲线抽象封面'
+  color: '#7C6FD6'
 ---
 
 ## 速查总表

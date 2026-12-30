@@ -10,6 +10,10 @@ tags:
 language: 中文
 draft: false
 comment: false
+heroImage:
+  src: './assets/cover-array-linked-list.webp'
+  alt: '顺序表方晶阵列、链表胶囊节点与双指针弧线封面'
+  color: '#4A90A4'
 ---
 
 <link rel="stylesheet" href="/assets/array-linked-list-pointer-tricks/algo-viz.css">

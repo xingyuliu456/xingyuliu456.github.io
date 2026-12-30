@@ -10,6 +10,10 @@ language: 中文
 draft: false
 comment: false
 updatedDate: '2026-11-22 10:24:17'
+heroImage:
+  src: './assets/cover-sampling-distributions.webp'
+  alt: '悬浮随机样本玻璃球与抽样分布波面封面'
+  color: '#6B8EAE'
 ---
 
 # 从样本到统计量：抽样分布核心脉络梳理

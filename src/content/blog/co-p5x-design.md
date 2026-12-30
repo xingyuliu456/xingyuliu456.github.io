@@ -10,6 +10,10 @@ language: 中文
 draft: false
 comment: false
 updatedDate: '2026-11-18 20:51:20'
+heroImage:
+  src: './assets/cover-co-p5x-design.webp'
+  alt: '单周期 MIPS 处理器架构与 CP0 异常处理核心微距封面'
+  color: '#D98245'
 ---
 
 # 从 P4 到 P5X：单周期 MIPS CPU 异常处理改造全记录（避坑指南版）
